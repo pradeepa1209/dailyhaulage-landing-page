@@ -399,7 +399,7 @@ details p{padding:0 22px 20px;color:var(--mu)}
   --h:'Montserrat','Segoe UI',Arial,sans-serif;--b:'Open Sans','Segoe UI',Arial,sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--surface:#10264a;--ink:#e6ecf6;--muted:#a3b2cb;--line:#24406e}}
+/*@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--surface:#10264a;--ink:#e6ecf6;--muted:#a3b2cb;--line:#24406e}}
 :root[data-theme="dark"]{--bg:#0a1730;--surface:#10264a;--ink:#e6ecf6;--muted:#a3b2cb;--line:#24406e}
 
 html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
@@ -415,7 +415,23 @@ a{color:inherit}
 .btn.y{background:var(--yellow);color:var(--navy-deep)}
 .btn.y:hover{background:#ffc933}
 .btn.o{border-color:rgba(255,255,255,.55);color:#fff}
-.btn.o:hover{border-color:#fff}
+.btn.o:hover{border-color:#fff}*/
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1730;--surface:#10264a;--ink:#e6ecf6;--muted:#a3b2cb;--line:#24406e}}
+:root[data-theme="dark"]{--bg:#0a1730;--surface:#10264a;--ink:#e6ecf6;--muted:#a3b2cb;--line:#24406e}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--b)}
+h1,h2,h3{font-family:var(--h);line-height:1.12;margin:0;color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#fff}}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font:800 15px/1 var(--h);padding:16px 26px;border-radius:6px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.y{background:var(--yellow);color:var(--navy-deep)}
+.btn.y:hover{background:#ffc933}
+.btn.o{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.o:hover{border-color:#fff} ithu direct ah alternate code dark mode la view 
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:#fff;color:var(--navy);border-bottom:4px solid var(--yellow);padding-top:env(safe-area-inset-top,0px)}
