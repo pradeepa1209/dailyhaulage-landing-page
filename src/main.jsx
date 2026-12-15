@@ -151,11 +151,11 @@ function App() {
     </>
   );
 }*/
-import React, { useEffect, useRef } from "react";
+/*import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { mainHtml, mainScript } from "./content";
-//import "./legacy.css";
-//import "./app.css";
+import "./legacy.css";
+import "./app.css";
 
 function App() {
   const host = useRef(null);
@@ -181,4 +181,37 @@ createRoot(document.getElementById("root")).render(
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode><App /></React.StrictMode>
+);
+*/
+
+import React, { useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { mainHtml, mainScript } from "./content";
+
+function App() {
+  const host = useRef(null);
+
+  useEffect(() => {
+    const root = host.current;
+    if (!root) return;
+
+    root.innerHTML = mainHtml;
+
+    const script = document.createElement("script");
+    script.text = mainScript;
+    root.appendChild(script);
+
+    return () => {
+      script.remove();
+      root.innerHTML = "";
+    };
+  }, []);
+
+  return <div ref={host} />;
+}
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
 );
