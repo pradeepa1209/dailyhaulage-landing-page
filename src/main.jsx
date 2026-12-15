@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+/*import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { fleetHtml, mainHtml } from "./content";
 import "./legacy.css";
@@ -150,7 +150,34 @@ function App() {
       <ReactPage key={page} page={page} html={page === "fleet" ? fleetHtml : mainHtml} />
     </>
   );
+}*/
+import React, { useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { mainHtml, mainScript } from "./content";
+import "./legacy.css";
+import "./app.css";
+
+function App() {
+  const host = useRef(null);
+  useEffect(() => {
+    const root = host.current;
+    if (!root) return;
+    root.innerHTML = mainHtml;
+    const script = document.createElement("script");
+    script.text = mainScript;
+    root.appendChild(script);
+    return () => {
+      script.remove();
+      root.innerHTML = "";
+    };
+  }, []);
+  return <div ref={host} className="legacy-page" />;
 }
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode><App /></React.StrictMode>
+);
+
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode><App /></React.StrictMode>
