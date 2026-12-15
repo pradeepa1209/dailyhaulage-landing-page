@@ -1,5 +1,5 @@
 
-/* Small React project navigation; original page styling is retained in legacy.css. */
+/* Small React project navigation; original page styling is retained in legacy.css. 
 .project-switcher {
   position: relative;
   z-index: 1000;
@@ -37,4 +37,9 @@
   .switcher-inner { align-items: flex-start; flex-direction: column; }
   .switcher-actions { width: 100%; }
   .switcher-actions button { flex: 1; }
-}
+}*/
+
+/* React wrapper: keep the original Daily Haulage design in legacy.css */
+#root { min-height: 100vh; }
+.legacy-page { min-height: 100vh; }
+
